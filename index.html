@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#08090c" />
+  <title>Duckplay</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/bootstrap-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Duckplay inicio"><span class="duck">D</span><span>duck<span class="orange">play</span></span></a>
+    <div class="top-actions"><span class="status"><i></i> Scramjet</span></div>
+  </header>
+
+  <main id="home" class="home">
+    <section class="hero">
+      <div class="eyebrow">TU ESPACIO EN LA WEB</div>
+      <h1>Explora sin <span class="orange">límites.</span></h1>
+      <p>Busca sitios y ábrelos dentro de Duckplay.</p>
+      <form id="search-form" class="searchbar">
+        <span class="search-icon">⌕</span>
+        <input id="address" autocomplete="off" placeholder="Busca o escribe una dirección..." aria-label="Buscar o escribir dirección" />
+        <button type="submit">Ir</button>
+      </form>
+      <div id="search-error" class="error" role="status"></div>
+      <div class="quick-links">
+        <button data-url="https://duckduckgo.com/">DuckDuckGo</button>
+        <button data-url="https://www.youtube.com/">YouTube</button>
+        <button data-url="https://github.com/">GitHub</button>
+        <button data-url="https://www.reddit.com/">Reddit</button>
+      </div>
+    </section>
+
+    <section class="games">
+      <div class="section-head"><div><span class="eyebrow">DIVERSIÓN</span><h2>Juegos rápidos</h2></div><span class="count">2 JUEGOS</span></div>
+      <div class="game-grid">
+        <button class="game-card snow" data-url="https://tsnowrider.github.io/"><span class="game-icon">❄️</span><span class="game-name">Snow Rider 3D</span><span class="game-desc">Deslízate por la nieve</span><span class="launch">JUGAR ↗</span></button>
+        <button class="game-card rocket" data-url="https://rocketgoal.io/"><span class="game-icon">🚀</span><span class="game-name">Rocket Goal</span><span class="game-desc">Fútbol con autos</span><span class="launch">JUGAR ↗</span></button>
+      </div>
+    </section>
+    <footer>DUCKPLAY <span>·</span> POWERED BY SCRAMJET</footer>
+  </main>
+
+  <section id="browser" class="browser hidden" aria-label="Navegador">
+    <nav class="browserbar">
+      <button id="go-home" class="navbtn" title="Inicio">⌂</button>
+      <button id="reload" class="navbtn" title="Recargar">↻</button>
+      <form id="nav-form" class="addressbar"><input id="nav-address" autocomplete="off" placeholder="Dirección web"/><button type="submit">Ir</button></form>
+      <button id="close-browser" class="navbtn close" title="Cerrar">✕</button>
+    </nav>
+    <div id="frame-wrap" class="frame-wrap"><iframe id="sj-frame" title="Contenido web" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" referrerpolicy="no-referrer"></iframe></div>
+    <div id="browser-error" class="browser-error hidden"></div>
+  </section>
+  <script src="/index.js"></script>
+</body>
+</html>
