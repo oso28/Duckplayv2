@@ -2,7 +2,10 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
+
 import { createBareServer } from "@nebula-services/bare-server-node";
+import { baremuxPath } from "@mercuryworkshop/bare-mux/node";
+import { epoxyPath } from "@mercuryworkshop/epoxy-transport";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -18,9 +21,11 @@ app.get("/api/health", (req, res) => {
   res.json({
     status: "online",
     service: "Duckplay",
-    proxy: "Ultraviolet + Bare Server",
+    proxy: "Ultraviolet + BareMux + EpoxyTransport",
     bare: "/fq/",
-    ultraviolet: "/a/"
+    ultraviolet: "/a/",
+    baremux: "/baremux/",
+    epoxy: "/epoxy/"
   });
 });
 
@@ -38,12 +43,28 @@ app.use(
   })
 );
 
-// Respuesta para rutas inexistentes
+// Archivos de BareMux
+app.use(
+  "/baremux",
+  express.static(baremuxPath, {
+    fallthrough: false
+  })
+);
+
+// Archivos de EpoxyTransport
+app.use(
+  "/epoxy",
+  express.static(epoxyPath, {
+    fallthrough: false
+  })
+);
+
+// Rutas inexistentes
 app.use((req, res) => {
   res.status(404).send("Página no encontrada");
 });
 
-// Errores
+// Manejo de errores
 app.use((err, req, res, next) => {
   console.error("Error:", err.message);
 
@@ -54,7 +75,7 @@ app.use((err, req, res, next) => {
   res.status(err.status || 500).send("Error interno del servidor");
 });
 
-// Bare Server: solicitudes normales y WebSocket
+// Bare Server: solicitudes HTTP
 server.on("request", (req, res) => {
   if (bareServer.shouldRoute(req)) {
     bareServer.routeRequest(req, res);
@@ -63,6 +84,7 @@ server.on("request", (req, res) => {
   }
 });
 
+// Bare Server: WebSocket
 server.on("upgrade", (req, socket, head) => {
   if (bareServer.shouldRoute(req)) {
     bareServer.routeUpgrade(req, socket, head);
@@ -71,6 +93,7 @@ server.on("upgrade", (req, socket, head) => {
   }
 });
 
+// Iniciar servidor
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Duckplay activo en el puerto ${PORT}`);
 });
