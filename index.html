@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>duckplay</title>
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Codystar&family=Dancing+Script:wght@600&family=Outfit:wght@400;600&family=Silkscreen&family=Space+Mono&display=swap">
+
+<script src="/assets/ultra/bundle.js"></script>
+<script src="/assets/ultra/config.js"></script>
+<script src="/baremux/index.js"></script>
 
 <style>
 :root{--accent:#f5a00f;--accent-rgb:245,160,15;--ink:#ece8e1;--dim:#9d978d;--pa:.74;--panel:rgba(9,12,19,var(--pa));--line:rgba(var(--accent-rgb),.3);--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -138,14 +143,15 @@ body.light .search{background:rgba(255,255,255,.8)}
 <main class="home" id="home">
 <div class="wordmark">duckplay</div>
 <form class="search" id="homeForm">
-<input id="homeInput" placeholder="Busca un juego…" autocomplete="off">
+<input id="homeInput" placeholder="Busca un juego o escribe una dirección…" autocomplete="off">
 </form>
 <div class="chips" id="chips"></div>
+
 <div class="pills">
-<button class="pill" data-url="https://youtube.com">YouTube</button>
-<button class="pill" data-url="https://github.com">GitHub</button>
-<button class="pill" data-url="https://x.com">X</button>
+<button class="pill" data-url="https://chatgpt.com">ChatGPT</button>
+<button class="pill" data-url="https://now.gg">now.gg</button>
 </div>
+
 <section class="lib">
 <h2>Juegos</h2>
 <div class="grid" id="grid"></div>
@@ -313,10 +319,11 @@ const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const body = document.body;
 
-/* SOLO QUEDAN DOS JUEGOS */
 const GAMES = [
 {n:"Snow Rider 3D",u:"https://tsnowrider.github.io/",t:"SR",c:"acc"},
-{n:"Rocket Goal",u:"https://rocketgoal.io/",t:"RG",c:"acc"}
+{n:"Rocket Goal",u:"https://rocketgoal.io/",t:"RG",c:"acc"},
+{n:"Drift Hunters",u:"https://drift-hunters.com/",t:"DH",c:"sim"},
+{n:"Two Player Games",u:"https://www.twoplayergames.org/",t:"2P",c:"cla"}
 ];
 
 const THEMES = {
@@ -511,7 +518,12 @@ query=e.target.value.trim().toLowerCase();
 renderGames();
 });
 
-$("homeForm").addEventListener("submit",e=>e.preventDefault());
+$("homeForm").addEventListener("submit",e=>{
+e.preventDefault();
+const value=$("homeInput").value.trim();
+if(value)openUrl(value);
+});
+
 $("gcount").textContent=GAMES.length;
 
 $("clearFavs").addEventListener("click",()=>{
@@ -788,35 +800,105 @@ const h=t.hist[t.idx];
 if(h)openUrl(h.v,h.title,false);
 }
 
-function openUrl(input,title,push=true){
+/* CONEXIÓN ULTRAVIOLET + BAREMUX + EPOXY */
+function normalizeAddress(input){
 const value=String(input||"").trim();
-if(!value)return;
+
+if(!value)return "";
+
+if(/^duckplay:\/\/survival-race$/i.test(value)){
+return value;
+}
+
+if(/^https?:\/\//i.test(value)){
+return value;
+}
+
+if(/^(localhost|[\w-]+\.)+[a-z]{2,}([:/?#]|$)/i.test(value)){
+return "https://"+value;
+}
+
+return "https://duckduckgo.com/?q="+encodeURIComponent(value);
+}
+
+let proxyConnection=null;
+
+const proxyReady=(async()=>{
+if(!("serviceWorker" in navigator)){
+throw new Error("Este navegador no admite Service Worker");
+}
+
+if(typeof BareMux==="undefined"){
+throw new Error("No se cargó BareMux");
+}
+
+if(typeof __uv$config==="undefined"){
+throw new Error("No se cargó la configuración de Ultraviolet");
+}
+
+proxyConnection=new BareMux.BareMuxConnection("/baremux/worker.js");
+
+await proxyConnection.setTransport(
+"/epoxy/index.mjs",
+[{wisp:"wss://wisp.mercurywork.shop/"}]
+);
+
+await navigator.serviceWorker.register("/sw.js");
+await navigator.serviceWorker.ready;
+
+return true;
+})();
+
+async function openUrl(input,title,push=true){
+const u=normalizeAddress(input);
+if(!u)return;
+
 if(!cur)newTab();
 
 const t=cur;
-const isSurvival=/^duckplay:\/\/survival-race$/i.test(value);
-const u=isSurvival
-?"duckplay://survival-race"
-:(/^https?:\/\//i.test(value)?value:"https://"+value);
+const isSurvival=/^duckplay:\/\/survival-race$/i.test(u);
 
 t.url=u;
 t.title=title||(isSurvival?"Survival Race":u.replace(/^https?:\/\//,"").split("/")[0]);
 
 if(push)pushHist(t,"u",u,t.title);
+
 show(t);
+vload.classList.remove("hide");
 
 if(isSurvival){
 t.iframe.removeAttribute("src");
 t.iframe.srcdoc=SURVIVAL_RACE_HTML;
 }else{
+try{
+await proxyReady;
+
+const proxied=__uv$config.prefix+__uv$config.encodeUrl(u);
+
 t.iframe.removeAttribute("srcdoc");
-t.iframe.src=u;
+t.iframe.src=proxied;
+
+}catch(error){
+console.error("Error iniciando Duckplay Proxy:",error);
+
+t.iframe.srcdoc=`
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body style="background:#07090e;color:#f5a00f;font-family:system-ui;padding:25px">
+<h2>No se pudo iniciar el proxy</h2>
+<p>Comprueba los archivos de Ultraviolet, BareMux, Epoxy y el Service Worker.</p>
+<p style="color:#aaa">Puedes revisar el error en la consola del navegador.</p>
+</body>
+</html>`;
+}
 }
 
 if(prefs.autoFull&&stage.requestFullscreen){
 stage.requestFullscreen().catch(()=>{});
 }
-vload.classList.remove("hide");
 }
 
 plus.addEventListener("click",()=>newTab());
@@ -846,7 +928,9 @@ if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>{});
 });
 
 vUrl.addEventListener("keydown",e=>{
-if(e.key==="Enter"&&vUrl.value.trim())openUrl(vUrl.value);
+if(e.key==="Enter"&&vUrl.value.trim()){
+openUrl(vUrl.value);
+}
 });
 
 document.addEventListener("keydown",e=>{
@@ -867,4 +951,3 @@ applyPrefs();
 </script>
 </body>
 </html>
-
