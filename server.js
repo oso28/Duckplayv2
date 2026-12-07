@@ -16,7 +16,6 @@ const bareServer = createBareServer("/fq/");
 
 const PORT = process.env.PORT || 3000;
 
-// Estado del servidor
 app.get("/api/health", (req, res) => {
   res.json({
     status: "online",
@@ -32,6 +31,11 @@ app.get("/api/health", (req, res) => {
 // Página principal
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
+});
+
+// IMPORTANTE: publicar el Service Worker de la raíz
+app.get("/sw.js", (req, res) => {
+  res.sendFile(path.join(__dirname, "sw.js"));
 });
 
 // Archivos de Ultraviolet
@@ -93,7 +97,6 @@ server.on("upgrade", (req, socket, head) => {
   }
 });
 
-// Iniciar servidor
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Duckplay activo en el puerto ${PORT}`);
 });
