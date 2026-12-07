@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>duckplay</title>
-
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Codystar&family=Dancing+Script:wght@600&family=Outfit:wght@400;600&family=Silkscreen&family=Space+Mono&display=swap">
-
 <script src="/assets/ultra/bundle.js"></script>
 <script src="/assets/ultra/config.js"></script>
 <script src="/baremux/index.js"></script>
@@ -148,13 +146,19 @@ body.light .search{background:rgba(255,255,255,.8)}
 <div class="chips" id="chips"></div>
 
 <div class="pills">
-<button class="pill" data-url="https://chatgpt.com">ChatGPT</button>
-<button class="pill" data-url="https://now.gg">now.gg</button>
+<button class="pill" data-url="https://chatgpt.com/">ChatGPT</button>
+<button class="pill" data-url="https://now.gg/">now.gg</button>
+<button class="pill" data-url="https://www.roblox.com/">Roblox</button>
 </div>
 
 <section class="lib">
 <h2>Juegos</h2>
 <div class="grid" id="grid"></div>
+</section>
+
+<section class="lib">
+<h2>Apps</h2>
+<div class="grid" id="appGrid"></div>
 </section>
 </main>
 
@@ -171,7 +175,6 @@ body.light .search{background:rgba(255,255,255,.8)}
 <button class="nav" data-sec="s-priv">Privacidad</button>
 <button class="nav" data-sec="s-info">Info</button>
 </aside>
-
 <div>
 <section class="sec" id="s-app">
 <div class="panel">
@@ -181,7 +184,6 @@ body.light .search{background:rgba(255,255,255,.8)}
 <button class="opt" data-set="mode" data-v="light">☀ Claro</button>
 </div>
 </div>
-
 <div class="panel">
 <h3>✦ Temas</h3>
 <p class="desc">Se aplica en todas las páginas y se guarda en este navegador.</p>
@@ -197,7 +199,6 @@ body.light .search{background:rgba(255,255,255,.8)}
 <input type="color" id="pick" aria-label="Color personalizado">
 </div>
 </div>
-
 <div class="panel">
 <h3>▣ Fondo</h3>
 <p class="desc">Se aplica en todas las páginas.</p>
@@ -209,7 +210,6 @@ body.light .search{background:rgba(255,255,255,.8)}
 <button class="bgt" data-set="bg" data-v="synth"><i class="bp bp-synth"></i>Synthwave</button>
 </div>
 </div>
-
 <div class="panel">
 <h3>A Fuente</h3>
 <div class="g">
@@ -290,8 +290,9 @@ body.light .search{background:rgba(255,255,255,.8)}
 <section class="sec" id="s-info">
 <div class="panel">
 <h3>Información</h3>
-<div class="row"><b>duckplay</b><small>versión 3</small></div>
+<div class="row"><b>duckplay</b><small>versión 4</small></div>
 <div class="row"><b>Juegos</b><small id="gcount"></small></div>
+<div class="row"><b>Apps</b><small id="acount"></small></div>
 <p class="desc">Busca juegos por nombre. Cada juego abre en su propia pestaña.</p>
 </div>
 </section>
@@ -315,33 +316,109 @@ body.light .search{background:rgba(255,255,255,.8)}
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-const root = document.documentElement;
-const body = document.body;
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const body=document.body;
+const GAME_HOST="https://updaown-2.koyeb.app/";
 
-const GAMES = [
+const GAMES=[
 {n:"Snow Rider 3D",u:"https://tsnowrider.github.io/",t:"SR",c:"acc"},
 {n:"Rocket Goal",u:"https://rocketgoal.io/",t:"RG",c:"acc"},
+{n:"Survival Race",u:"duckplay://survival-race",t:"SR",c:"sim"},
 {n:"Drift Hunters",u:"https://drift-hunters.com/",t:"DH",c:"sim"},
-{n:"Two Player Games",u:"https://www.twoplayergames.org/",t:"2P",c:"cla"}
+{n:"Two Player Games",u:"https://www.twoplayergames.org/",t:"2P",c:"cla"},
+
+{n:"Google",u:"https://www.google.com?igu=1",t:"G",c:"cla"},
+{n:"Minecraft",u:GAME_HOST+"games/Minecraft.html",t:"MC",c:"cre"},
+{n:"MooMoo.io",u:"https://moomoo.io",t:"MM",c:"acc"},
+{n:"DigDig.io",u:"https://digdig.io",t:"DD",c:"acc"},
+{n:"FoodStars",u:"https://foodstars.io",t:"FS",c:"acc"},
+{n:"ZombsRoyale",u:"https://zombsroyale.io",t:"ZR",c:"acc"},
+{n:"Polly Track",u:"https://app-polytrack.kodub.com/0.4.2/?",t:"PT",c:"sim"},
+{n:"Subway Surfers",u:GAME_HOST+"games/subway-surfers/index.html",t:"SS",c:"acc"},
+{n:"Shell Shockers",u:"https://shellshock.io/",t:"SH",c:"acc"},
+{n:"1v1.LOL",u:GAME_HOST+"games/1v1-lol/index.html",t:"1V",c:"acc"},
+{n:"Drive Mad",u:GAME_HOST+"games/drive-mad/index.html",t:"DM",c:"sim"},
+{n:"1v1.LOL 2",u:"https://1v1.lol",t:"1L",c:"acc"},
+{n:"Snake Game",u:GAME_HOST+"games/snake/index.html",t:"SN",c:"pz"},
+{n:"Smash Karts",u:"https://smashkarts.io/",t:"SK",c:"acc"},
+{n:"Slope",u:GAME_HOST+"games/slope/index.html",t:"SL",c:"acc"},
+{n:"Slope 2",u:GAME_HOST+"games/slope-2",t:"S2",c:"acc"},
+{n:"Mario 63",u:GAME_HOST+"games/mario-63.html",t:"M63",c:"cla"},
+{n:"Madness Project Nexus",u:"https://gnhustgames.github.io/madness-project-nexus/",t:"MP",c:"acc"},
+{n:"Drift Boss",u:GAME_HOST+"games/drift-boss/index.html",t:"DB",c:"sim"},
+{n:"We Become What We Behold",u:GAME_HOST+"games/webecomewhatwebehold/index.html",t:"WB",c:"cla"},
+{n:"Cookie Clicker",u:GAME_HOST+"games/cookie-clicker/index.html",t:"CC",c:"pz"},
+{n:"Tower Stack",u:GAME_HOST+"games/stack/index.html",t:"TS",c:"pz"},
+{n:"Tetris",u:GAME_HOST+"games/tetris/index.html",t:"TE",c:"pz"},
+{n:"Tunnel Rush",u:GAME_HOST+"games/tunnelrush/index.html",t:"TR",c:"acc"},
+{n:"Retro Bowl",u:GAME_HOST+"games/retro-bowl/index.html",t:"RB",c:"sim"},
+{n:"Boxing Random",u:GAME_HOST+"games/boxing-random/index.html",t:"BR",c:"acc"},
+{n:"Basket Random",u:GAME_HOST+"games/basket-random/index.html",t:"BA",c:"acc"},
+{n:"2048",u:GAME_HOST+"games/2048",t:"20",c:"pz"},
+{n:"Geometry Dash",u:GAME_HOST+"games/geometry-dash/index.html",t:"GD",c:"acc"},
+{n:"World Hardest Game",u:GAME_HOST+"games/world-hardest-game.html",t:"WH",c:"pz"},
+{n:"Rooftop Snippers",u:GAME_HOST+"games/rooftop-snippers.html",t:"RS",c:"acc"},
+{n:"Windows 11",u:GAME_HOST+"games/win11.html",t:"W11",c:"cla"},
+{n:"Fire Boy and Water Girl",u:GAME_HOST+"games/fire-boy-and-water-girl-ft.html",t:"FW",c:"pz"},
+{n:"Chrome Dino",u:GAME_HOST+"games/chrome-dino.html",t:"CD",c:"cla"},
+{n:"Flappy Bird",u:GAME_HOST+"games/flappybird/index.html",t:"FB",c:"acc"},
+{n:"Chroma",u:GAME_HOST+"games/chroma/index.html",t:"CH",c:"pz"},
+{n:"Impossible Quiz",u:GAME_HOST+"games/impossible-quiz.html",t:"IQ",c:"pz"},
+{n:"XX142b2EXE",u:GAME_HOST+"games/xx142b2exe.html",t:"XX",c:"acc"},
+{n:"Crazy Car Jump",u:GAME_HOST+"games/crazy-taxi.html",t:"CJ",c:"sim"},
+{n:"Coloron",u:GAME_HOST+"games/coloron/index.html",t:"CO",c:"pz"},
+{n:"Awesome Tanks 2",u:GAME_HOST+"games/awesome-tanks-2",t:"AT",c:"acc"},
+{n:"Run 3",u:"https://lekug.github.io/tn6pS9dCf37xAhkJv/",t:"R3",c:"acc"},
+{n:"Monkey Mart",u:GAME_HOST+"games/monkeymart/index.html",t:"MM",c:"sim"},
+{n:"10 Minutes Till Dawn",u:GAME_HOST+"games/10-Minutes-Till-Dawn-main/index.html",t:"10",c:"acc"},
+{n:"MotoX3M",u:GAME_HOST+"games/MotoX3M-master/index.html",t:"MX",c:"sim"},
+{n:"BitLife",u:GAME_HOST+"games/bitlife/index.html",t:"BL",c:"sim"},
+{n:"Tiny Fishing",u:GAME_HOST+"games/tinyfishing/index.html",t:"TF",c:"sim"},
+{n:"Scrap Metal 3",u:GAME_HOST+"games/scrapmetal3/index.html",t:"SM",c:"sim"},
+{n:"Earn to Die",u:GAME_HOST+"games/earntodie/index.html",t:"ED",c:"sim"},
+{n:"Paper.io",u:GAME_HOST+"games/paperio/index.html",t:"PI",c:"acc"},
+{n:"Tomb Of The Mask",u:GAME_HOST+"games/tombofthemask/index.html",t:"TM",c:"acc"},
+{n:"Friday Night Funkin",u:GAME_HOST+"games/fridaynightfunkin/index.html",t:"FN",c:"cla"},
+{n:"CSGO Clicker",u:GAME_HOST+"games/csgoclicker/index.html",t:"CS",c:"pz"},
+{n:"Chess",u:"https://playpager.com/embed/chess/index.html",t:"CH",c:"pz"},
+{n:"Othello Reversi",u:"https://playpager.com/embed/reversi/index.html",t:"OR",c:"pz"},
+{n:"Checkers",u:"https://playpager.com/embed/checkers/index.html",t:"CK",c:"pz"},
+{n:"2048 Cupcakes",u:"https://2048cupcakes.com/",t:"2C",c:"pz"},
+{n:"StabFish.io",u:"https://stabfish.io/",t:"SF",c:"acc"}
 ];
 
-const THEMES = {
+const APPS=[
+{n:"Roblox",u:"https://www.roblox.com/",t:"RB"},
+{n:"ChatGPT",u:"https://chatgpt.com/",t:"AI"},
+{n:"Now.gg",u:"https://now.gg/",t:"NG"},
+{n:"Discord",u:"https://discord.com/app",t:"DC"},
+{n:"Qwen",u:GAME_HOST+"apps/Qwen.html",t:"QW"},
+{n:"Ruffle Emulator",u:GAME_HOST+"apps/ruffle.html",t:"RF"},
+{n:"ROM Emulator",u:GAME_HOST+"apps/ROM.html",t:"ROM"},
+{n:"Music Player",u:GAME_HOST+"apps/music.html",t:"MP"},
+{n:"Hand Tracking",u:GAME_HOST+"apps/hands.html",t:"HT"},
+{n:"Pause Extensions",u:GAME_HOST+"apps/hang3r.html",t:"PE"},
+{n:"Mobile Phone",u:GAME_HOST+"apps/phone.html",t:"PH"},
+{n:"Proxy",u:GAME_HOST+"apps/UBER.html",t:"PX"},
+{n:"Proxy V2",u:GAME_HOST+"rx",t:"P2"},
+{n:"Other Site",u:GAME_HOST+"old-site/index.html",t:"OS"}
+];
+
+const THEMES={
 amber:["#f5a00f","245,160,15"],
 cyan:["#26b5f0","38,181,240"],
 emerald:["#2fd39a","47,211,154"],
 rose:["#ff6f8f","255,111,143"],
 slate:["#cfd8e3","207,216,227"]
 };
-
-const FONTS = {
+const FONTS={
 sys:"system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
 outfit:"Outfit,sans-serif",
 mono:"'Space Mono',monospace",
 pixel:"Silkscreen,monospace",
 codystar:"Codystar,cursive"
 };
-
 const SIZES=[.85,.92,1,1.1,1.22];
 const DEF={
 mode:"dark",theme:"amber",bg:"navidad",font:"sys",size:2,
@@ -349,83 +426,57 @@ reduce:false,closeWarn:true,snow:true,op:74,custom:"#f5a00f",
 sort:"def",autoFull:false,panicHotkey:"",
 panicUrl:"https://www.google.com/"
 };
-
 let prefs={...DEF};
-try{
-prefs={...DEF,...JSON.parse(localStorage.getItem("duckplay-prefs")||"{}")};
-}catch(e){}
+try{prefs={...DEF,...JSON.parse(localStorage.getItem("duckplay-prefs")||"{}")}}catch(e){}
 
 function applyPrefs(){
 const h=prefs.custom||"#f5a00f";
 const th=prefs.theme==="custom"
 ?[h,[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(",")]
 :(THEMES[prefs.theme]||THEMES.amber);
-
 root.style.setProperty("--accent",th[0]);
 root.style.setProperty("--accent-rgb",th[1]);
 root.style.setProperty("--font",FONTS[prefs.font]||FONTS.sys);
 root.style.setProperty("--pa",(prefs.op||74)/100);
 root.style.fontSize=16*(SIZES[prefs.size]||1)+"px";
-
 body.classList.toggle("light",prefs.mode==="light");
 body.classList.toggle("reduce",!!prefs.reduce);
 body.classList.toggle("nosnow",!prefs.snow);
 $("scene").className="scene bg-"+prefs.bg;
 $("pick").value=h;
 $("op").value=prefs.op||74;
-
-document.querySelectorAll("[data-set]").forEach(el=>{
-el.classList.toggle("on",String(prefs[el.dataset.set])===el.dataset.v);
-});
-document.querySelectorAll("[data-tog]").forEach(el=>{
-el.classList.toggle("on",!!prefs[el.dataset.tog]);
-});
-
+document.querySelectorAll("[data-set]").forEach(el=>el.classList.toggle("on",String(prefs[el.dataset.set])===el.dataset.v));
+document.querySelectorAll("[data-tog]").forEach(el=>el.classList.toggle("on",!!prefs[el.dataset.tog]));
 $("panicHotkeyInput").value=prefs.panicHotkey||"sin configurar";
 $("panicHotkeyInput").style.color=prefs.panicHotkey?"var(--accent)":"var(--dim)";
 $("panicUrlInput").value=prefs.panicUrl||"https://www.google.com/";
 renderGames();
 }
-
 function setPref(k,v){
 prefs[k]=v;
 try{localStorage.setItem("duckplay-prefs",JSON.stringify(prefs))}catch(e){}
 applyPrefs();
 }
-
-document.querySelectorAll("[data-set]").forEach(el=>{
-el.addEventListener("click",()=>{
+document.querySelectorAll("[data-set]").forEach(el=>el.addEventListener("click",()=>{
 const v=el.dataset.v;
 setPref(el.dataset.set,/^\d+$/.test(v)?+v:v);
-});
-});
-
-document.querySelectorAll("[data-tog]").forEach(el=>{
-el.addEventListener("click",()=>setPref(el.dataset.tog,!prefs[el.dataset.tog]));
-});
+}));
+document.querySelectorAll("[data-tog]").forEach(el=>el.addEventListener("click",()=>setPref(el.dataset.tog,!prefs[el.dataset.tog])));
 
 const home=$("home");
 const settings=$("settings");
 const gear=$("gear");
-
 function toggleSettings(open=!settings.classList.contains("open")){
 settings.classList.toggle("open",open);
 home.style.display=open?"none":"";
 if(open)settings.scrollTop=0;
 }
-
 gear.addEventListener("click",()=>toggleSettings());
 $("closeSet").addEventListener("click",()=>toggleSettings(false));
-
-document.querySelectorAll(".nav").forEach(btn=>{
-btn.addEventListener("click",()=>{
+document.querySelectorAll(".nav").forEach(btn=>btn.addEventListener("click",()=>{
 document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("on",b===btn));
-$(btn.dataset.sec).scrollIntoView({
-behavior:prefs.reduce?"auto":"smooth",
-block:"start"
-});
-});
-});
+$(btn.dataset.sec).scrollIntoView({behavior:prefs.reduce?"auto":"smooth",block:"start"});
+}));
 
 for(let i=0;i<60;i++){
 const f=document.createElement("i");
@@ -437,24 +488,13 @@ $("flakes").appendChild(f);
 
 let favs=[];
 try{favs=JSON.parse(localStorage.getItem("duckplay-favs")||"[]")}catch(e){}
-
 const CATS=[
-["todos","Todos"],
-["favs","★ Favoritos"],
-["acc","Acción"],
-["pz","Puzzle"],
-["cla","Clásicos"],
-["cre","Creativo"],
-["sim","Simulación"]
+["todos","Todos"],["favs","★ Favoritos"],["acc","Acción"],
+["pz","Puzzle"],["cla","Clásicos"],["cre","Creativo"],["sim","Simulación"]
 ];
-
 let cat="todos";
 let query="";
-
-function saveFavs(){
-try{localStorage.setItem("duckplay-favs",JSON.stringify(favs))}catch(e){}
-}
-
+function saveFavs(){try{localStorage.setItem("duckplay-favs",JSON.stringify(favs))}catch(e){}}
 function renderChips(){
 const wrap=$("chips");
 wrap.innerHTML="";
@@ -462,130 +502,91 @@ CATS.forEach(([k,label])=>{
 const b=document.createElement("button");
 b.className="chip"+(cat===k?" on":"");
 b.textContent=label;
-b.addEventListener("click",()=>{
-cat=k;
-renderChips();
-renderGames();
-});
+b.addEventListener("click",()=>{cat=k;renderChips();renderGames()});
 wrap.appendChild(b);
 });
 }
-
 function renderGames(){
 const grid=$("grid");
 grid.innerHTML="";
-
-let list=GAMES.filter(g=>
-(cat==="todos"||(cat==="favs"?favs.includes(g.u):g.c===cat))
-&&g.n.toLowerCase().includes(query)
-);
-
+let list=GAMES.filter(g=>(cat==="todos"||(cat==="favs"?favs.includes(g.u):g.c===cat))&&g.n.toLowerCase().includes(query));
 if(prefs.sort==="az")list=list.slice().sort((a,b)=>a.n.localeCompare(b.n,"es"));
 if(prefs.sort==="fav")list=list.slice().sort((a,b)=>favs.includes(b.u)-favs.includes(a.u));
-
-if(!list.length){
-grid.innerHTML='<p class="empty">No hay juegos con ese filtro.</p>';
-return;
-}
-
+if(!list.length){grid.innerHTML='<p class="empty">No hay juegos con ese filtro.</p>';return}
 list.forEach(g=>{
 const isFav=favs.includes(g.u);
 const c=document.createElement("div");
 c.className="card";
 c.innerHTML=`<div class="thumb">${g.t}</div><div class="meta"><h3>${g.n}</h3></div><button class="fav${isFav?" on":""}" aria-label="Favorito">★</button>`;
-
 c.addEventListener("click",()=>openUrl(g.u,g.n));
-
 c.querySelector(".fav").addEventListener("click",e=>{
 e.stopPropagation();
 const i=favs.indexOf(g.u);
-if(i<0)favs.push(g.u);
-else favs.splice(i,1);
-saveFavs();
-renderGames();
+if(i<0)favs.push(g.u);else favs.splice(i,1);
+saveFavs();renderGames();
 });
-
 grid.appendChild(c);
 });
 }
-
-document.querySelectorAll(".pill").forEach(b=>{
-b.addEventListener("click",()=>openUrl(b.dataset.url));
+function renderApps(){
+const grid=$("appGrid");
+grid.innerHTML="";
+APPS.forEach(app=>{
+const c=document.createElement("div");
+c.className="card";
+c.innerHTML=`<div class="thumb">${app.t}</div><div class="meta"><h3>${app.n}</h3></div>`;
+c.addEventListener("click",()=>openUrl(app.u,app.n));
+grid.appendChild(c);
 });
-
-$("homeInput").addEventListener("input",e=>{
-query=e.target.value.trim().toLowerCase();
-renderGames();
-});
-
+}
+document.querySelectorAll(".pill").forEach(b=>b.addEventListener("click",()=>openUrl(b.dataset.url)));
+$("homeInput").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderGames()});
 $("homeForm").addEventListener("submit",e=>{
 e.preventDefault();
 const value=$("homeInput").value.trim();
 if(value)openUrl(value);
 });
-
 $("gcount").textContent=GAMES.length;
-
-$("clearFavs").addEventListener("click",()=>{
-favs=[];
-saveFavs();
-renderGames();
-});
-
+$("acount").textContent=APPS.length;
+$("clearFavs").addEventListener("click",()=>{favs=[];saveFavs();renderGames()});
 $("resetAll").addEventListener("click",()=>{
 prefs={...DEF};
 try{localStorage.removeItem("duckplay-prefs")}catch(e){}
 applyPrefs();
 });
-
-$("pick").addEventListener("input",e=>{
-prefs.custom=e.target.value;
-setPref("theme","custom");
-});
-
+$("pick").addEventListener("input",e=>{prefs.custom=e.target.value;setPref("theme","custom")});
 $("op").addEventListener("input",e=>setPref("op",+e.target.value));
 
 /* BOTÓN DE PÁNICO */
 let isCapturing=false;
-
 $("captureHotkeyBtn").addEventListener("click",()=>{
 isCapturing=true;
 $("panicHotkeyInput").value="Presiona teclas...";
 $("panicHotkeyInput").style.color="#fff";
 });
-
 $("clearHotkeyBtn").addEventListener("click",()=>{
 isCapturing=false;
 setPref("panicHotkey","");
 $("panicHotkeyInput").value="sin configurar";
 $("panicHotkeyInput").style.color="var(--dim)";
 });
-
-document.querySelectorAll(".preset-url").forEach(btn=>{
-btn.addEventListener("click",()=>{
+document.querySelectorAll(".preset-url").forEach(btn=>btn.addEventListener("click",()=>{
 $("panicUrlInput").value=btn.dataset.url;
 setPref("panicUrl",btn.dataset.url);
 btn.style.borderColor="var(--accent)";
 btn.style.color="var(--accent)";
-setTimeout(()=>{
-btn.style.borderColor="var(--line)";
-btn.style.color="var(--dim)";
-},300);
-});
-});
-
+setTimeout(()=>{btn.style.borderColor="var(--line)";btn.style.color="var(--dim)"},300);
+}));
 $("savePanicBtn").addEventListener("click",()=>{
 setPref("panicUrl",$("panicUrlInput").value);
 const originalText=$("savePanicBtn").textContent;
 $("savePanicBtn").textContent="¡Guardado!";
 setTimeout(()=>$("savePanicBtn").textContent=originalText,1500);
 });
-
 $("testPanicBtn").addEventListener("click",()=>{
 const url=$("panicUrlInput").value.trim();
 if(url)window.location.href=url;
 });
-
 function getKeyCombo(e){
 if(e.key==="Escape"&&isCapturing)return "Escape";
 let keys=[];
@@ -593,28 +594,22 @@ if(e.ctrlKey)keys.push("Ctrl");
 if(e.shiftKey)keys.push("Shift");
 if(e.altKey)keys.push("Alt");
 if(e.metaKey)keys.push("Meta");
-
 let k=e.key;
 if(["Control","Shift","Alt","Meta"].includes(k))return null;
-if(k===" ")k="Space";
-else if(k.length===1)k=k.toUpperCase();
+if(k===" ")k="Space";else if(k.length===1)k=k.toUpperCase();
 keys.push(k);
 return keys.join("+");
 }
-
 document.addEventListener("keydown",e=>{
 if(isCapturing){
-e.preventDefault();
-e.stopPropagation();
+e.preventDefault();e.stopPropagation();
 const combo=getKeyCombo(e);
-
 if(combo==="Escape"){
 isCapturing=false;
 $("panicHotkeyInput").value=prefs.panicHotkey||"sin configurar";
 $("panicHotkeyInput").style.color=prefs.panicHotkey?"var(--accent)":"var(--dim)";
 return;
 }
-
 if(combo){
 setPref("panicHotkey",combo);
 $("panicHotkeyInput").value=combo;
@@ -623,330 +618,139 @@ isCapturing=false;
 }
 return;
 }
-
-if(prefs.panicHotkey&&prefs.panicHotkey!=="sin configurar"){
-const pressedCombo=getKeyCombo(e);
-if(pressedCombo===prefs.panicHotkey){
+if(prefs.panicHotkey&&getKeyCombo(e)===prefs.panicHotkey){
 e.preventDefault();
 window.location.href=prefs.panicUrl||"https://www.google.com/";
 }
-}
 });
 
-/* REPRODUCTOR DE SURVIVAL RACE */
-const SURVIVAL_RACE_HTML = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+/* SURVIVAL RACE */
+const SURVIVAL_RACE_HTML=`<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <base href="https://cdn.jsdelivr.net/gh/gn-math/assets@main/122/">
-<style>
-html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000}
-#gameContainer{position:absolute;inset:0;width:100%;height:100%;background:#000}
-#gameContainer canvas{position:absolute;image-rendering:pixelated}
-</style>
-</head>
-<body>
-<div id="gameContainer"><canvas id="unity-canvas" data-pixel-art=""></canvas></div>
+<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000}#gameContainer{position:absolute;inset:0;width:100%;height:100%;background:#000}#gameContainer canvas{position:absolute;image-rendering:pixelated}</style></head>
+<body><div id="gameContainer"><canvas id="unity-canvas" data-pixel-art=""></canvas></div>
 <script src="Build/yandexBrotli.loader.js"><\/script>
 <script>
-function InitGame(){}
-function FullAdShow(){}
-function RewardedShow(id){}
-function StickyAdActivity(show){}
-function InitPayments(){}
-function BuyPayments(id){}
-function GetPayments(){}
-function ConsumePurchase(id){}
-function ConsumePurchases(){}
-function InitLeaderboard(){}
-function SetLeaderboardScores(name,score){}
-function GetLeaderboardScores(){}
-function Review(){}
-function PromptShow(){}
-function PaintRBT(rbt){}
-function StaticRBTDeactivate(){}
-function SaveCloud(jsonData,flush){}
-function LoadCloud(sendback){}
-function RequestingEnvironmentData(sendback){}
-function InitPlayer(sendback){}
-function OpenAuthDialog(){}
-function NotAuthorized(){
-return JSON.stringify({playerAuth:"rejected",playerName:"unauthorized",playerId:"unauthorized",playerPhoto:"null"});
-}
+function InitGame(){}function FullAdShow(){}function RewardedShow(id){}function StickyAdActivity(show){}function InitPayments(){}function BuyPayments(id){}function GetPayments(){}function ConsumePurchase(id){}function ConsumePurchases(){}function InitLeaderboard(){}function SetLeaderboardScores(name,score){}function GetLeaderboardScores(){}function Review(){}function PromptShow(){}function PaintRBT(rbt){}function StaticRBTDeactivate(){}function SaveCloud(jsonData,flush){}function LoadCloud(sendback){}function RequestingEnvironmentData(sendback){}function InitPlayer(sendback){}function OpenAuthDialog(){}
+function NotAuthorized(){return JSON.stringify({playerAuth:"rejected",playerName:"unauthorized",playerId:"unauthorized",playerPhoto:"null"})}
 var canvas=document.querySelector("#unity-canvas");
-var config={
-dataUrl:"Build/yandexBrotli.data.unityweb",
-frameworkUrl:"Build/yandexBrotli.framework.js.unityweb",
-codeUrl:"Build/yandexBrotli.wasm.unityweb",
-streamingAssetsUrl:"StreamingAssets",
-companyName:"Survival",
-productName:"Survival Race",
-productVersion:"0.0.15"
-};
-function progressHandler(progress){
-canvas.style.background="linear-gradient(to right,white,white "+(progress*100)+"%,transparent "+(progress*100)+"%,transparent) no-repeat center";
-canvas.style.backgroundSize="100% 1rem";
-}
-function onResize(){
-var container=canvas.parentElement;
-var w=window.innerWidth,h=window.innerHeight,r=540/960;
-if(w*r>h)w=Math.min(w,Math.ceil(h/r));
-h=Math.floor(w*r);
-container.style.width=canvas.style.width=w+"px";
-container.style.height=canvas.style.height=h+"px";
-container.style.top=Math.floor((window.innerHeight-h)/2)+"px";
-container.style.left=Math.floor((window.innerWidth-w)/2)+"px";
-}
-createUnityInstance(canvas,config,progressHandler).then(function(instance){
-canvas=instance.Module.canvas;
-onResize();
-});
-window.addEventListener("resize",onResize);
-onResize();
-<\/script>
-</body>
-</html>`;
+var config={dataUrl:"Build/yandexBrotli.data.unityweb",frameworkUrl:"Build/yandexBrotli.framework.js.unityweb",codeUrl:"Build/yandexBrotli.wasm.unityweb",streamingAssetsUrl:"StreamingAssets",companyName:"Survival",productName:"Survival Race",productVersion:"0.0.15"};
+function progressHandler(progress){canvas.style.background="linear-gradient(to right,white,white "+(progress*100)+"%,transparent "+(progress*100)+"%,transparent) no-repeat center";canvas.style.backgroundSize="100% 1rem"}
+function onResize(){var container=canvas.parentElement,w=window.innerWidth,h=window.innerHeight,r=540/960;if(w*r>h)w=Math.min(w,Math.ceil(h/r));h=Math.floor(w*r);container.style.width=canvas.style.width=w+"px";container.style.height=canvas.style.height=h+"px";container.style.top=Math.floor((window.innerHeight-h)/2)+"px";container.style.left=Math.floor((window.innerWidth-w)/2)+"px"}
+createUnityInstance(canvas,config,progressHandler).then(function(instance){canvas=instance.Module.canvas;onResize()});
+window.addEventListener("resize",onResize);onResize();
+<\/script></body></html>`;
 
 /* VISOR DE PESTAÑAS */
-const viewer=$("viewer");
-const bar=$("tabBar");
-const plus=$("newTab");
-const stage=$("vstage");
-const vload=$("vLoad");
-const vUrl=$("vUrl");
-
-let tabs=[];
-let cur=null;
-
+const viewer=$("viewer"),bar=$("tabBar"),plus=$("newTab"),stage=$("vstage"),vload=$("vLoad"),vUrl=$("vUrl");
+let tabs=[],cur=null;
 function newTab(){
-viewer.classList.add("open");
-body.style.overflow="hidden";
-
+viewer.classList.add("open");body.style.overflow="hidden";
 const iframe=document.createElement("iframe");
 iframe.allow="fullscreen; autoplay; gamepad; clipboard-write";
 iframe.referrerPolicy="no-referrer";
-iframe.srcdoc=`<!DOCTYPE html>
-<html lang="es">
-<head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07090e;color:#8d877f;font:14px system-ui,sans-serif;text-align:center;padding:20px}
-main{max-width:360px}h2{color:#f5a00f;letter-spacing:5px}p{line-height:1.6}
-</style></head>
-<body><main><h2>duckplay</h2><p>Escribe una búsqueda o una dirección en la barra de arriba.</p></main></body>
-</html>`;
-
+iframe.srcdoc=`<!DOCTYPE html><html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07090e;color:#8d877f;font:14px system-ui,sans-serif;text-align:center;padding:20px}main{max-width:360px}h2{color:#f5a00f;letter-spacing:5px}p{line-height:1.6}</style></head><body><main><h2>duckplay</h2><p>Escribe una búsqueda o una dirección en la barra de arriba.</p></main></body></html>`;
 const el=document.createElement("div");
 el.className="tab";
 el.innerHTML='<span class="tt"></span><span class="x">×</span>';
-
 const t={iframe,el,url:"",title:"Nueva pestaña",hist:[],idx:-1};
-
-iframe.addEventListener("load",()=>{
-if(cur===t)vload.classList.add("hide");
-});
-
-el.addEventListener("click",e=>{
-if(e.target.classList.contains("x"))closeTab(t);
-else show(t);
-});
-
+iframe.addEventListener("load",()=>{if(cur===t)vload.classList.add("hide")});
+el.addEventListener("click",e=>{if(e.target.classList.contains("x"))closeTab(t);else show(t)});
 stage.insertBefore(iframe,vload);
 bar.insertBefore(el,plus);
-tabs.push(t);
-show(t);
+tabs.push(t);show(t);
 }
-
 function show(t){
 cur=t;
-tabs.forEach(x=>{
-x.el.classList.toggle("active",x===t);
-x.iframe.classList.toggle("active",x===t);
-});
+tabs.forEach(x=>{x.el.classList.toggle("active",x===t);x.iframe.classList.toggle("active",x===t)});
 t.el.querySelector(".tt").textContent=t.title;
 vUrl.value=t.url;
 vload.classList.add("hide");
 }
-
 function closeTab(t){
-const i=tabs.indexOf(t);
-if(i<0)return;
-tabs.splice(i,1);
-t.iframe.remove();
-t.el.remove();
+const i=tabs.indexOf(t);if(i<0)return;
+tabs.splice(i,1);t.iframe.remove();t.el.remove();
 if(!tabs.length)return closeViewer();
 if(cur===t)show(tabs[Math.max(0,i-1)]);
 }
-
 function closeViewer(){
-tabs.forEach(t=>{
-t.iframe.remove();
-t.el.remove();
-});
-tabs=[];
-cur=null;
-viewer.classList.remove("open");
-body.style.overflow="";
-vUrl.value="";
+tabs.forEach(t=>{t.iframe.remove();t.el.remove()});
+tabs=[];cur=null;viewer.classList.remove("open");body.style.overflow="";vUrl.value="";
 }
-
-function pushHist(t,k,v,title){
+function pushHist(t,v,title){
 t.hist=t.hist.slice(0,t.idx+1);
-t.hist.push({k,v,title});
-t.idx=t.hist.length-1;
+t.hist.push({v,title});t.idx=t.hist.length-1;
 }
-
 function replay(t){
 const h=t.hist[t.idx];
 if(h)openUrl(h.v,h.title,false);
 }
 
-/* CONEXIÓN ULTRAVIOLET + BAREMUX + EPOXY */
+/* ULTRAVIOLET + BAREMUX + EPOXY */
 function normalizeAddress(input){
 const value=String(input||"").trim();
-
 if(!value)return "";
-
-if(/^duckplay:\/\/survival-race$/i.test(value)){
-return value;
-}
-
-if(/^https?:\/\//i.test(value)){
-return value;
-}
-
-if(/^(localhost|[\w-]+\.)+[a-z]{2,}([:/?#]|$)/i.test(value)){
-return "https://"+value;
-}
-
+if(/^duckplay:\/\/survival-race$/i.test(value))return value;
+if(/^https?:\/\//i.test(value))return value;
+if(/^(localhost|[\w-]+\.)+[a-z]{2,}([:/?#]|$)/i.test(value))return "https://"+value;
 return "https://duckduckgo.com/?q="+encodeURIComponent(value);
 }
-
 let proxyConnection=null;
-
 const proxyReady=(async()=>{
-if(!("serviceWorker" in navigator)){
-throw new Error("Este navegador no admite Service Worker");
-}
-
-if(typeof BareMux==="undefined"){
-throw new Error("No se cargó BareMux");
-}
-
-if(typeof __uv$config==="undefined"){
-throw new Error("No se cargó la configuración de Ultraviolet");
-}
-
+if(!("serviceWorker" in navigator))throw new Error("Este navegador no admite Service Worker");
+if(typeof BareMux==="undefined")throw new Error("No se cargó BareMux");
+if(typeof __uv$config==="undefined")throw new Error("No se cargó la configuración de Ultraviolet");
 proxyConnection=new BareMux.BareMuxConnection("/baremux/worker.js");
-
-await proxyConnection.setTransport(
-"/epoxy/index.mjs",
-[{wisp:"wss://wisp.mercurywork.shop/"}]
-);
-
+await proxyConnection.setTransport("/epoxy/index.mjs",[{wisp:"wss://wisp.mercurywork.shop/"}]);
 await navigator.serviceWorker.register("/sw.js");
 await navigator.serviceWorker.ready;
-
 return true;
 })();
 
 async function openUrl(input,title,push=true){
-const u=normalizeAddress(input);
-if(!u)return;
-
+const u=normalizeAddress(input);if(!u)return;
 if(!cur)newTab();
-
 const t=cur;
 const isSurvival=/^duckplay:\/\/survival-race$/i.test(u);
-
 t.url=u;
 t.title=title||(isSurvival?"Survival Race":u.replace(/^https?:\/\//,"").split("/")[0]);
-
-if(push)pushHist(t,"u",u,t.title);
-
-show(t);
-vload.classList.remove("hide");
-
+if(push)pushHist(t,u,t.title);
+show(t);vload.classList.remove("hide");
 if(isSurvival){
 t.iframe.removeAttribute("src");
 t.iframe.srcdoc=SURVIVAL_RACE_HTML;
 }else{
 try{
 await proxyReady;
-
 const proxied=__uv$config.prefix+__uv$config.encodeUrl(u);
-
 t.iframe.removeAttribute("srcdoc");
 t.iframe.src=proxied;
-
 }catch(error){
 console.error("Error iniciando Duckplay Proxy:",error);
-
-t.iframe.srcdoc=`
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-</head>
-<body style="background:#07090e;color:#f5a00f;font-family:system-ui;padding:25px">
-<h2>No se pudo iniciar el proxy</h2>
-<p>Comprueba los archivos de Ultraviolet, BareMux, Epoxy y el Service Worker.</p>
-<pre style="color:#ff7777;white-space:pre-wrap;overflow-wrap:anywhere">${String(error?.stack || error)}</pre>
-</body>
-</html>`;
+t.iframe.srcdoc=`<!DOCTYPE html><html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="background:#07090e;color:#f5a00f;font-family:system-ui;padding:25px"><h2>No se pudo iniciar el proxy</h2><p>Comprueba los archivos de Ultraviolet, BareMux, Epoxy y el Service Worker.</p><pre style="color:#ff7777;white-space:pre-wrap;overflow-wrap:anywhere">${String(error?.stack||error)}</pre></body></html>`;
 }
 }
-
-if(prefs.autoFull&&stage.requestFullscreen){
-stage.requestFullscreen().catch(()=>{});
+if(prefs.autoFull&&stage.requestFullscreen)stage.requestFullscreen().catch(()=>{});
 }
-}
-
 plus.addEventListener("click",()=>newTab());
-
-$("bBack").addEventListener("click",()=>{
-if(cur&&cur.idx>0){
-cur.idx--;
-replay(cur);
-}
-});
-
-$("bFwd").addEventListener("click",()=>{
-if(cur&&cur.idx<cur.hist.length-1){
-cur.idx++;
-replay(cur);
-}
-});
-
-$("bReload").addEventListener("click",()=>{
-if(cur&&cur.idx>=0)replay(cur);
-});
-
+$("bBack").addEventListener("click",()=>{if(cur&&cur.idx>0){cur.idx--;replay(cur)}});
+$("bFwd").addEventListener("click",()=>{if(cur&&cur.idx<cur.hist.length-1){cur.idx++;replay(cur)}});
+$("bReload").addEventListener("click",()=>{if(cur&&cur.idx>=0)replay(cur)});
 $("bHome").addEventListener("click",closeViewer);
-
-$("bFull").addEventListener("click",()=>{
-if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>{});
-});
-
-vUrl.addEventListener("keydown",e=>{
-if(e.key==="Enter"&&vUrl.value.trim()){
-openUrl(vUrl.value);
-}
-});
-
+$("bFull").addEventListener("click",()=>{if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>{})});
+vUrl.addEventListener("keydown",e=>{if(e.key==="Enter"&&vUrl.value.trim())openUrl(vUrl.value)});
 document.addEventListener("keydown",e=>{
 if(e.key!=="Escape")return;
 if(viewer.classList.contains("open"))closeViewer();
 else if(settings.classList.contains("open"))toggleSettings(false);
 });
-
 window.addEventListener("beforeunload",e=>{
-if(prefs.closeWarn&&tabs.length){
-e.preventDefault();
-e.returnValue="";
-}
+if(prefs.closeWarn&&tabs.length){e.preventDefault();e.returnValue=""}
 });
 
 renderChips();
+renderApps();
 applyPrefs();
 </script>
 </body>
