@@ -890,7 +890,7 @@ t.iframe.srcdoc=`
 <body style="background:#07090e;color:#f5a00f;font-family:system-ui;padding:25px">
 <h2>No se pudo iniciar el proxy</h2>
 <p>Comprueba los archivos de Ultraviolet, BareMux, Epoxy y el Service Worker.</p>
-<p style="color:#aaa">Puedes revisar el error en la consola del navegador.</p>
+<pre style="color:#ff7777;white-space:pre-wrap;overflow-wrap:anywhere">${String(error?.stack || error)}</pre>
 </body>
 </html>`;
 }
