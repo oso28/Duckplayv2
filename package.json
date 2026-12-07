@@ -8,9 +8,8 @@
   },
   "dependencies": {
     "@mercuryworkshop/bare-mux": "^2.1.7",
-    "@mercuryworkshop/bare-server-node": "^2.0.2",
-    "@mercuryworkshop/ultraviolet": "^3.2.10",
+    "@nebula-services/bare-server-node": "^2.0.4",
+    "@titaniumnetwork-dev/ultraviolet": "^3.2.10",
     "express": "^4.21.2"
   }
 }
-
