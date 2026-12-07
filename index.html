@@ -146,18 +146,15 @@ body.light .search{background:rgba(255,255,255,.8)}
 <input id="homeInput" placeholder="Busca un juego o escribe una dirección…" autocomplete="off">
 </form>
 <div class="chips" id="chips"></div>
-
 <div class="pills">
 <button class="pill" data-url="https://chatgpt.com/">ChatGPT</button>
 <button class="pill" data-url="https://now.gg/">now.gg</button>
 <button class="pill" data-url="https://www.roblox.com/">Roblox</button>
 </div>
-
 <section class="lib">
 <h2>Juegos</h2>
 <div class="grid" id="grid"></div>
 </section>
-
 <section class="lib">
 <h2>Apps</h2>
 <div class="grid" id="appGrid"></div>
@@ -253,6 +250,8 @@ body.light .search{background:rgba(255,255,255,.8)}
     <option value="google">Google</option>
     <option value="bing">Bing</option>
     <option value="brave">Brave Search</option>
+    <option value="startpage">Startpage</option>
+    <option value="searx">SearX</option>
   </select>
 </div>
 <div class="row" style="border-top:0"><div><b>Avisar al cerrar</b></div><button class="tog" data-tog="closeWarn"></button></div>
@@ -340,7 +339,6 @@ const GAMES=[
 {n:"Survival Race",u:"duckplay://survival-race",t:"SR",c:"sim"},
 {n:"Drift Hunters",u:"https://drift-hunters.com/",t:"DH",c:"sim"},
 {n:"Two Player Games",u:"https://www.twoplayergames.org/",t:"2P",c:"cla"},
-
 {n:"Google",u:"https://www.google.com?igu=1",t:"G",c:"cla"},
 {n:"Minecraft",u:GAME_HOST+"games/Minecraft.html",t:"MC",c:"cre"},
 {n:"MooMoo.io",u:"https://moomoo.io",t:"MM",c:"acc"},
@@ -410,7 +408,8 @@ const APPS=[
 {n:"Ruffle Emulator",u:GAME_HOST+"apps/ruffle.html",t:"RF"},
 {n:"ROM Emulator",u:GAME_HOST+"apps/ROM.html",t:"ROM"},
 {n:"Music Player",u:GAME_HOST+"apps/music.html",t:"MP"},
-{n:"Hand Tracking",u:GAME_HOST+"apps/hands.html",t:"HT"},{n:"Pause Extensions",u:GAME_HOST+"apps/hang3r.html",t:"PE"},
+{n:"Hand Tracking",u:GAME_HOST+"apps/hands.html",t:"HT"},
+{n:"Pause Extensions",u:GAME_HOST+"apps/hang3r.html",t:"PE"},
 {n:"Mobile Phone",u:GAME_HOST+"apps/phone.html",t:"PH"},
 {n:"Proxy",u:GAME_HOST+"apps/UBER.html",t:"PX"},
 {n:"Proxy V2",u:GAME_HOST+"rx",t:"P2"},
@@ -471,18 +470,24 @@ prefs[k]=v;
 try{localStorage.setItem("duckplay-prefs",JSON.stringify(prefs))}catch(e){}
 applyPrefs();
 }
+
+/* MOTORES DE BÚSQUEDA */
 const SEARCH_ENGINES={
 duckduckgo:"https://duckduckgo.com/?q=",
 google:"https://www.google.com/search?q=",
 bing:"https://www.bing.com/search?q=",
-brave:"https://search.brave.com/search?q="
+brave:"https://search.brave.com/search?q=",
+startpage:"https://www.startpage.com/sp/search?query=",
+searx:"https://searx.crllect.dev/search?q="
 };
+
 function getSearchUrl(query){
 const engine=prefs.searchEngine||"duckduckgo";
 const base=SEARCH_ENGINES[engine]||SEARCH_ENGINES.duckduckgo;
 return base+encodeURIComponent(query);
 }
 $("searchEngine").addEventListener("change",e=>setPref("searchEngine",e.target.value));
+
 document.querySelectorAll("[data-set]").forEach(el=>el.addEventListener("click",()=>{
 const v=el.dataset.v;
 setPref(el.dataset.set,/^\d+$/.test(v)?+v:v);
@@ -625,7 +630,8 @@ if(["Control","Shift","Alt","Meta"].includes(k))return null;
 if(k===" ")k="Space";else if(k.length===1)k=k.toUpperCase();
 keys.push(k);
 return keys.join("+");
-  }document.addEventListener("keydown",e=>{
+}
+document.addEventListener("keydown",e=>{
 if(isCapturing){
 e.preventDefault();e.stopPropagation();
 const combo=getKeyCombo(e);
